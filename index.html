@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play the M0SS-416 in your browser.">
+  <meta name="theme-color" content="#121413">
+  <title>M0SS-416</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-model="416">
+  <main>
+    <header class="top">
+      <h1><span class="sr-only">M0SS-416</span><svg id="wordmark" viewBox="0 0 190 34" aria-hidden="true"></svg></h1>
+      <div class="actions">
+        <button id="power" type="button"><span id="power-label">Enable audio</span></button>
+        <button id="guide" type="button" aria-label="Help">?</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="instrument" aria-label="M0SS-416 panel">
+        <div id="panel">
+          <svg id="panel-art" viewBox="30 26 500 878" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div id="turn-tab" class="turn-tab" role="slider" tabindex="0" aria-label="Web turn strip. Turn only." aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="turn-grip" aria-hidden="true"><i></i>Turn<i></i></span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="desk" aria-label="Instrument controls">
+        <section class="readout" aria-label="Selected parameter">
+          <div class="readout-status"><span id="engine-status">AUDIO OFF</span><span id="selected-hint" aria-live="polite"></span></div>
+          <div class="parameter"><h2 id="param-name">Parameter</h2><output id="param-value">—</output></div>
+          <p id="param-help" class="sr-only"></p>
+          <div class="meter" aria-hidden="true"><span id="param-fill"></span></div>
+          <div class="fine">
+            <button id="preset-cancel" type="button" hidden>Cancel</button>
+            <button id="decrease" aria-label="Decrease selected parameter">−</button>
+            <button id="increase" aria-label="Increase selected parameter">+</button>
+          </div>
+        </section>
+
+        <section class="output" aria-label="Output">
+          <div class="row"><span>Output</span><span id="note-name">—</span></div>
+          <canvas id="scope" width="720" height="165" aria-label="Live audio waveform"></canvas>
+          <span id="sample-rate" class="sr-only"></span>
+          <label class="volume">Level <input id="monitor-volume" type="range" min="0" max="100" value="100"></label>
+        </section>
+
+        <section class="keys" aria-label="Keyboard">
+          <div class="row">
+            <span>Keys</span>
+            <div class="octave">
+              <button id="oct-down" aria-label="Lower keyboard octave">−</button>
+              <span id="oct-label">OCT 3</span>
+              <button id="oct-up" aria-label="Raise keyboard octave">+</button>
+            </div>
+          </div>
+          <div id="keyboard" aria-label="Playable piano keyboard"></div>
+          <button id="panic" type="button">All notes off</button>
+        </section>
+
+        <section class="presets" aria-label="Presets and MIDI">
+          <div class="factory-section">
+            <label for="library">Factory voice</label><select id="library"></select>
+            <div class="factory-state"><span id="patch-name"></span><span id="active-operator">OP 1</span></div>
+          </div>
+          <label for="preset">User slot</label>
+          <div class="preset-controls"><select id="preset" aria-label="Preset slot"></select><button id="load">Load</button><button id="save">Save</button></div>
+          <div class="row midi"><button id="midi">Connect MIDI</button><span id="midi-status"></span></div>
+          <span id="saved-status" class="storage-status" role="status"></span>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="guide-dialog">
+    <button id="close-guide" aria-label="Close help">×</button>
+    <h2>Controls</h2>
+    <p>Tap the knob to press it, drag the knob to press and turn, or drag the Turn strip to turn only. Arrow keys and − / + also turn the encoder.</p>
+    <p>Tap ALT before a secondary control. Presets are saved in this browser.</p>
+    <p>Tap USER to browse saved voices or LIB to browse factory voices. Turn to load a voice and tap the encoder to leave the browser. Tap ALT then USER / SAVE, turn to choose a slot, and tap the encoder to save.</p>
+    <p><a href="https://ultrapalace.github.io/M0SS-416/M0SS-416-User-Manual.pdf" target="_blank" rel="noreferrer">Manual</a> · <a href="source.zip">Source</a> · <a href="LICENSE.txt">GPL-3.0</a></p>
+    <button id="start-playing">Close</button>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
